@@ -19,6 +19,10 @@ kotlin {
     jvmToolchain(21)
 }
 
+tasks.named("instrumentCode") {
+    enabled = false
+}
+
 // Configure project's dependencies
 repositories {
     mavenCentral()
