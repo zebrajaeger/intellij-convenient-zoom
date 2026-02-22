@@ -1,4 +1,4 @@
-package de.zebrajaeger.zoomstatus;
+package de.zebrajaeger.convenientzoom;
 
 
 import com.intellij.openapi.project.Project;
@@ -8,11 +8,11 @@ import com.intellij.openapi.wm.StatusBarWidgetFactory;
 import org.jetbrains.annotations.Nls;
 import org.jetbrains.annotations.NotNull;
 
-public class ZoomStatusWidgetFactory implements StatusBarWidgetFactory {
+public class ConvenientZoomWidgetFactory implements StatusBarWidgetFactory {
 
     @Override
     public @NotNull String getId() {
-        return "ZoomStatusWidget";
+        return "ConvenientZoomWidget";
     }
 
     @Override
@@ -32,7 +32,7 @@ public class ZoomStatusWidgetFactory implements StatusBarWidgetFactory {
 
     @Override
     public @NotNull StatusBarWidget createWidget(@NotNull Project project) {
-        return new ZoomStatusWidget(project);
+        return new ConvenientZoomWidget(project);
     }
 
     @Override

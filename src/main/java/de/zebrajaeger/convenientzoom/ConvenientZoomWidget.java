@@ -1,4 +1,4 @@
-package de.zebrajaeger.zoomstatus;
+package de.zebrajaeger.convenientzoom;
 
 import com.intellij.ide.ui.UISettings;
 import com.intellij.ide.ui.UISettingsListener;
@@ -25,19 +25,19 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
 
-public class ZoomStatusWidget implements StatusBarWidget, StatusBarWidget.TextPresentation, Disposable {
+public class ConvenientZoomWidget implements StatusBarWidget, StatusBarWidget.TextPresentation, Disposable {
 
     private final Project project;
     private volatile StatusBar statusBar;
     private volatile MessageBusConnection connection;
 
-    public ZoomStatusWidget(Project project) {
+    public ConvenientZoomWidget(Project project) {
         this.project = project;
     }
 
     @Override
     public @NotNull String ID() {
-        return "ZoomStatusWidget";
+        return "ConvenientZoomWidget";
     }
 
     @Override
@@ -88,7 +88,7 @@ public class ZoomStatusWidget implements StatusBarWidget, StatusBarWidget.TextPr
         StatusBar sb = this.statusBar;
         if (sb == null) return;
 
-        List<Integer> values = List.of(70, 80, 90, 100, 110, 120, 150, 200);
+        List<Integer> values = List.of(50, 60, 70, 80, 90, 100, 110, 120, 150, 200);
 
         BaseListPopupStep<Integer> step = new BaseListPopupStep<>("IDE Zoom", values) {
             @Override
@@ -101,7 +101,7 @@ public class ZoomStatusWidget implements StatusBarWidget, StatusBarWidget.TextPr
                 if (selectedValue != null) {
                     setIdeZoomPercent(selectedValue);
                     // Anzeige refreshen
-                    StatusBar bar = ZoomStatusWidget.this.statusBar;
+                    StatusBar bar = ConvenientZoomWidget.this.statusBar;
                     if (bar != null) bar.updateWidget(ID());
                 }
                 return FINAL_CHOICE;

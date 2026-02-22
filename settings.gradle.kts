@@ -1,4 +1,4 @@
-rootProject.name = "Zoom Label"
+rootProject.name = "Convenient Zoom"
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
